@@ -1,6 +1,7 @@
-import { GestureTracker } from "./src/input/gesture-tracker.js";
-import { LayerRenderer25D } from "./src/render/layer-renderer-25d.js";
-import { GiftQueue } from "./src/core/gift-queue.js";
+import { GestureTracker } from "../input/gesture-tracker.js";
+import { LayerRenderer25D } from "../render/layer-renderer-25d.js";
+import { GiftQueue } from "../core/gift-queue.js";
+import { TactileFeedback } from "../feedback/tactile-feedback.js";
 
 const pad = document.getElementById("pad");
 const canvas = document.getElementById("gift-canvas");
@@ -21,6 +22,8 @@ const renderer = new LayerRenderer25D({
   slices: 24,
   shadowOffset: { x: 6, y: 10 },
 });
+// agregagamos la nueva feat que importa sonidos y efectos visuales basicos
+const feedback = new TactileFeedback({ enabled: true });
 
 const TWO_GIFTS_CONFIG = [
   {
@@ -56,13 +59,17 @@ let lastGesture = null;
 let isDragging = false;
 
 function handleQueueEvent(eventName, payload) {
+  feedback.handleEvent(eventName, payload)
   if (eventName === "layer:stumble") {
     stumbleCount += 1;
     hint.textContent = `[${payload.giftTitle}] ¡Tropiezo en ${payload.type} (${payload.reason})!`;
+    feedback.handleEvent(eventName, payload);
   } else if (eventName === "gift:completed" && payload.hasNext) {
     hint.textContent = "¡Primer regalo abierto! Pasando al segundo regalo...";
+    feedback.handleEvent(eventName, payload);
   } else if (eventName === "queue:completed") {
     hint.textContent = "¡Completaste los 2 regalos! Pulsa reiniciar para repetir la secuencia.";
+    feedback.handleEvent(eventName, payload);
   }
 }
 
@@ -91,6 +98,7 @@ function updateHud(gesture = lastGesture) {
 
 pad.addEventListener("pointerdown", () => {
   isDragging = true;
+  feedback.unlock();
 });
 
 window.addEventListener("pointerup", () => {
@@ -113,6 +121,7 @@ tracker.attach();
 resetBtn.addEventListener("click", () => {
   stumbleCount = 0;
   lastGesture = null;
+  feedback.unlock();
   queue.reset();
   hint.textContent = "Arrastra lento para abrir con cuidado o rápido/brusco para provocar tropiezos.";
   updateHud(null);
@@ -134,7 +143,6 @@ function loop(now) {
 
   queue.render(ctx);
   updateHud(isDragging ? lastGesture : null);
-
   requestAnimationFrame(loop);
 }
 
