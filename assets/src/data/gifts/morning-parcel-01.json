@@ -1,0 +1,63 @@
+{
+  "id": "morning-parcel-01",
+  "title": "Envoltorio de correos",
+  "mood": "warm-cozy",
+  "box": {
+    "sprite": "assets/sprites/box-cardboard-25d.png",
+    "depthMap": "assets/depth-maps/box-cardboard-normal.png",
+    "shadowOffset": { "x": 6, "y": 10 }
+  },
+  "layers": [
+    {
+      "id": "outer-ribbon",
+      "type": "ribbon",
+      "resistance": 1.1,
+      "speedThreshold": 1.15,
+      "initialKnotTightness": 0.2,
+      "visual": {
+        "sprite": "assets/sprites/ribbon-linen-crimson.png",
+        "depthMap": "assets/depth-maps/ribbon-linen-normal.png",
+        "zOffset": 3
+      },
+      "audio": {
+        "slideSound": "assets/audio/ribbon-slide.wav",
+        "cinchSound": "assets/audio/ribbon-cinch.wav",
+        "completeSound": "assets/audio/ribbon-untie.wav"
+      }
+    },
+    {
+      "id": "seal-tape",
+      "type": "tape",
+      "resistance": 0.9,
+      "speedThreshold": 1.35,
+      "peelAngleTolerance": 0.6,
+      "visual": {
+        "sprite": "assets/sprites/tape-washi-cream.png",
+        "depthMap": "assets/depth-maps/tape-washi-normal.png",
+        "zOffset": 2
+      },
+      "audio": {
+        "peelSound": "assets/audio/tape-peel.wav",
+        "snagSound": "assets/audio/tape-snap.wav",
+        "completeSound": "assets/audio/tape-off.wav"
+      }
+    },
+    {
+      "id": "wrapping-paper",
+      "type": "paper",
+      "resistance": 1.0,
+      "speedThreshold": 1.45,
+      "visual": {
+        "sprite": "assets/sprites/paper-kraft-dots.png",
+        "depthMap": "assets/depth-maps/paper-kraft-normal.png",
+        "shader": "assets/shaders/paper-fold-rip.glsl",
+        "zOffset": 1
+      },
+      "audio": {
+        "rustleSound": "assets/audio/paper-rustle.wav",
+        "stumbleSound": "assets/audio/paper-rip-rough.wav",
+        "completeSound": "assets/audio/paper-open.wav"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Sandbox - GestureTracker + PaperLayer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #181512;
+      color: #f4efe8;
+      display: grid;
+      gap: 16px;
+      padding: 16px;
+      max-width: 680px;
+      margin-inline: auto;
+    }
+    #pad {
+      height: 290px;
+      border-radius: 14px;
+      border: 2px dashed #6d5c4c;
+      background: #241f1a;
+      touch-action: none;
+      user-select: none;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 16px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      position: relative;
+      min-height: 290px;
+      overflow: hidden;
+    }
+    #pad.stumbled {
+      border-color: #e06d53;
+      background: #331e19;
+    }
+    .panel {
+      background: #231e19;
+      border: 1px solid #3c332a;
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    button {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #d99b52;
+      color: #181512;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #gift-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #pad > div {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="pad">
+      <canvas id="gift-canvas" width="360" height="240"></canvas>
+      <div>
+        <strong>Zona de prueba del envoltorio</strong>
+        <p id="hint">Arrastra lento para abrir con cuidado o rápido/brusco para provocar tropiezos.</p>
+      </div>
+  </div>
+
+  <div class="panel" id="metrics">
+    <div class="row"><span>Estado:</span><strong id="m-state">idle</strong></div>
+    <div class="row"><span>Progreso:</span><strong id="m-progress">0.0%</strong></div>
+    <div class="row"><span>Tensión:</span><strong id="m-tension">0.00</strong></div>
+    <div class="row"><span>Velocidad (px/ms):</span><strong id="m-speed">0.00</strong></div>
+    <div class="row"><span>Brusquedad (jerk):</span><strong id="m-jerk">0.00</strong></div>
+    <div class="row"><span>Tropiezos / Rasgados:</span><strong id="m-stumbles">0</strong></div>
+  </div>
+
+  <button id="reset-btn" type="button">Reiniciar capa de papel</button>
+
+  <script type="module" src="./sandbox-paper.js"></script>
+</body>
+</html>
